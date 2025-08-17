@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DUK Map - Find Your Room</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!--NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <div class="logo-container">
+                <img src="public/logo_transparent_bg_caption.png" alt="DUK Map Logo" class="nav-logo">
+                <span class="logo-text"></span>
+            </div>
+            <select id="floorSelect">
+                <option value="ground-floor.svg">Ground Floor</option>
+            </select>
+            <input type="text" id="searchBar" placeholder="🔍 Search room no...">
+            <a href="badges.html">Badges 🎖️</a>
+            <button id="hamburger" class="hamburger">☰</button>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="hero-background">
+            <img src="public/duk-campus-building.jpg" alt="DUK Campus" class="campus-background">
+            <div class="hero-overlay">
+                <h1 class="hero-title"> 🗺️ DUK Interactive Campus Map</h1>
+                
+            </div>
+        </div>
+    </section>
+
+    <!--  MAIN CONTENT  -->
+    <main>
+        <div class="section-header">
+            <h2></h2>
+            <p>Find any room with ease - just search, click, and explore!</p>
+            <div class="map-controls">
+                <button class="control-btn" onclick="resetZoom()">🔍 Reset Zoom</button>
+                <button class="control-btn" onclick="toggleFullscreen()">📱 Fullscreen</button>
+                <button class="control-btn" onclick="showMapLegend()">📋 Legend</button>
+                <button class="control-btn" onclick="showMapTips()">💡 Tips</button>
+            </div>
+        </div>
+        
+        <div class="map-container">
+            <div id="svgWrapper" class="svg-wrapper">
+                <div id="svgContainer"></div>
+            </div>
+        </div>
+
+        <!-- Map Tips Section -->
+        <div class="tips-section">
+            <h3>💡 How to Use the Map</h3>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">🔍</div>
+                    <h4>Search Rooms</h4>
+                    <p>Type a room number to find it instantly!</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🖱️</div>
+                    <h4>Click Rooms</h4>
+                    <p>Click on any room to see details!</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🔍</div>
+                    <h4>Zoom & Pan</h4>
+                    <p>Use mouse wheel to zoom and drag to move!</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL -->
+    <div id="roomModal" class="modal">
+        <div class="modal-content">
+            <span id="closeModal" class="close-btn">&times;</span>
+            <h2 id="modalTitle">Room Title</h2>
+            <p id="modalDetails">Details will appear here...</p>
+        </div>
+    </div>
+
+    <!-- MAP TIPS MODAL -->
+    <div id="tipsModal" class="modal">
+        <div class="modal-content tips-modal">
+            <span id="closeTipsModal" class="close-btn">&times;</span>
+            <h2>🗺️ Map Navigation Tips</h2>
+            <div class="tips-content">
+                <div class="tip-item">
+                    <h3>🔍 Search Function</h3>
+                    <p>Type any room number in the search bar. The room will glow and pulse to help you find it quickly!</p>
+                </div>
+                <div class="tip-item">
+                    <h3>🖱️ Room Information</h3>
+                    <p>Click on any room to see details like professor name, faculty, email, and description.</p>
+                </div>
+                <div class="tip-item">
+                    <h3>🔍 Zoom Controls</h3>
+                    <p>Use your mouse wheel to zoom in/out. Double-click to reset zoom.</p>
+                </div>
+                <div class="tip-item">
+                    <h3>🖱️ Pan Around</h3>
+                    <p>Click and drag to move around the map when zoomed in.</p>
+                </div>
+                <div class="tip-item">
+                    <h3>📱 Mobile Tips</h3>
+                    <p>On mobile, use pinch gestures to zoom and touch to navigate.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="public/logo_transparent_bg_caption.png" alt="DUK Map" class="footer-logo-img">
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Made with ❤️ by Vimal Mudalagi</p>
+        </div>
+    </footer>
+
+    <script src="js/roomData.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
